@@ -5,16 +5,23 @@
     <link>https://amadved.com</link>
     <description>Personal blog of Aaron Madved - doing loops</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 09 Oct 2026 12:50:03 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 19:27:36 +0000</lastBuildDate>
     <atom:link href="https://amadved.com/rss.xml" rel="self" type="application/rss+xml" />
     <managingEditor>aaronmadved@gmail.com (Amadv)</managingEditor>
     <webMaster>aaronmadved@gmail.com (Amadv)</webMaster>
+    <item>
+      <title><![CDATA[What if AI doesn't grow?]]></title>
+      <link>https://amadved.com/blog/what-if-ai-doesn-t-grow/</link>
+      <guid>https://amadved.com/blog/what-if-ai-doesn-t-grow/</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description><![CDATA[[ ../ ](/) # What if AI doesn't grow?]]></description>
+    </item>
     <item>
       <title><![CDATA[Brat.sh: A Router for Unix Tools]]></title>
       <link>https://amadved.com/blog/brat-sh-a-router-for-unix-tools/</link>
       <guid>https://amadved.com/blog/brat-sh-a-router-for-unix-tools/</guid>
       <pubDate>Fri, 09 Oct 2026 00:00:00 +0000</pubDate>
-      <description><![CDATA[[ ../ ](/) # Brat.sh: A Router for Unix Tools]]></description>
+      <description><![CDATA[If you've ever grown a shell script past a few hundred lines, you know the feeling. The `if`/`elif` chain at the top that dispatches on `$1`. The tangle of functions nobody dares reorder. The instinct to rewrite the whole thing in Python — even though it only ever shells out to `git`, `find`, and `tar`. **Brat** is a different answer. It's a single-file POSIX shell script — about 120 lines of actual logic — that turns your growing script into a *program*: a front-end executable that routes to a ...]]></description>
     </item>
     <item>
       <title><![CDATA[travel west vs east]]></title>
@@ -141,13 +148,6 @@
       <guid>https://amadved.com/blog/runtime-over-syntax/</guid>
       <pubDate>Sun, 27 Jul 2025 00:00:00 +0000</pubDate>
       <description><![CDATA[We need runtimes that help humans and LLMs solve problems together. LLMs read code like water flows through paths. Give them clear code and they understand fast. Complex tricks slow them down. Simple wins. But reading code is just the beginning. The real partnership happens in the feedback loop: LLM writes, tools respond, human guides, LLM learns. Static checkers become shared eyes. Tests become shared memory. This collaboration works because both humans and LLMs can process tool messages well. ...]]></description>
-    </item>
-    <item>
-      <title><![CDATA[Delete Second Brain]]></title>
-      <link>https://amadved.com/blog/delete-second-brain/</link>
-      <guid>https://amadved.com/blog/delete-second-brain/</guid>
-      <pubDate>Sat, 12 Jul 2025 00:00:00 +0000</pubDate>
-      <description><![CDATA[Human memory is not an archive. It is associative, embodied, contextual, and emotional. We do not think in folders. We do not retrieve meaning through backlinks. Our minds are improvisational. They forget on purpose.]]></description>
     </item>
   </channel>
 </rss>
