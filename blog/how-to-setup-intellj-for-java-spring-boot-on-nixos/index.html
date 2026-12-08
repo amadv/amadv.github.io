@@ -1,0 +1,128 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to setup Intellj for Java + Spring Boot on NixOS - amadved</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <link rel="stylesheet" href="/index.css">
+  <script type="module">
+  import { marked } from "https://cdn.jsdelivr.net/npm/marked/lib/marked.esm.js";
+    document.body.innerHTML =
+      marked.parse(document.body.innerHTML.replace(/&lt;+/g, '<').replace(/&gt;+/g, '>').replace(/&amp;+/g, '&'));
+    hljs.highlightAll();
+  </script>
+</head>
+<body>
+
+[ ../ ](/)
+
+# How to setup Intellj for Java + Spring Boot on NixOS
+
+This document outlines the professional workflow for developing Java Spring Boot applications on NixOS using Flakes and IntelliJ IDEA.
+
+### Project Configuration (flake.nix)
+
+Place the file below in your project root. It ensures a reproducible environment with the correct JDK, Maven, and Lombok configurations.
+
+```
+{  
+  description = "A Nix-flake-based Java development environment";  
+  
+  inputs.nixpkgs.url = "https://flakehub.com/f/NixOS/nixpkgs/0.1"; 
+  
+  outputs =  
+    { self, ... }@inputs:  
+  
+    let  
+      javaVersion = 21; # Change this value to update the whole stack  
+  
+      supportedSystems = [  
+        "x86_64-linux"  
+        "aarch64-linux"        "x86_64-darwin"        "aarch64-darwin"      ];  
+      forEachSupportedSystem =  
+        f:  
+        inputs.nixpkgs.lib.genAttrs supportedSystems (  
+          system:  
+          f {  
+            pkgs = import inputs.nixpkgs {  
+              inherit system;  
+              overlays = [ inputs.self.overlays.default ];  
+            };          }        );    in  
+    {  
+      overlays.default =  
+        final: prev:  
+        let  
+          jdk = prev."jdk${toString javaVersion}";  
+        in  
+        {  
+          inherit jdk;  
+          maven = prev.maven.override { jdk_headless = jdk; };  
+          gradle = prev.gradle.override { java = jdk; };  
+          lombok = prev.lombok.override { inherit jdk; };  
+        };  
+      devShells = forEachSupportedSystem (  
+        { pkgs }:  
+        {  
+          default = pkgs.mkShellNoCC {  
+            packages = with pkgs; [  
+              gcc  
+              gradle              
+              jdk              
+              maven              
+              ncurses              
+              patchelf              
+              zlib            
+            ];  
+  
+            shellHook =  
+              let  
+                loadLombok = "-javaagent:${pkgs.lombok}/share/java/lombok.jar";  
+                prev = "\${JAVA_TOOL_OPTIONS:+ $JAVA_TOOL_OPTIONS}";  
+              in  
+              ''  
+                export JAVA_TOOL_OPTIONS="${loadLombok}${prev}"  
+                export JAVA_HOME="${pkgs.jdk.home}"  
+                export PATH="${pkgs.jdk}/bin:$PATH"  
+              '';  
+        };
+      }
+    );    
+  };
+}
+```
+
+### Environment Activation
+
+* Create a .envrc file in the project root: use flake.
+
+* Run direnv allow in your terminal to load the environment.
+
+Critical Step: Run mvn clean install -DskipTests in the terminal before opening the IDE. This populates your local repository with the correct Spring Boot dependencies through the Nix shell.
+
+### IntelliJ IDEA Integration
+
+#### Platform SDK Setup
+* Open File > Project Structure > SDKs.
+* Add a new JDK by pasting the absolute Nix store path (get it via echo $JAVA_HOME in your terminal).
+* Example Path: /nix/store/...-openjdk-21.0.x/lib/openjdk.
+
+#### Project Settings
+* In Project Structure > Project, select the Nix SDK you just added.
+* In Settings > Build, Execution, Deployment > Compiler > Java Compiler:
+* Set Project bytecode version to Same as language level.
+* Ensure all modules are also set to Same as language level to avoid "JVM Target 5" cross-compilation errors.
+
+### Troubleshooting "Package not found"
+If the IDE fails to recognize Spring Boot packages:
+
+* Ensure the Better Direnv plugin is active.
+* Right-click the project root > Maven > Reload Project.
+
+This forces IntelliJ to sync its internal classpath with the dependencies downloaded via the Nix-aware terminal.
+
+Nix flake Credits to: dev-templates
+
+</body>
+</html>

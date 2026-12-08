@@ -5,7 +5,7 @@
     <link>https://amadved.com</link>
     <description>Personal blog of Aaron Madved - doing loops</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 07 Dec 2026 19:27:36 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 20:30:15 +0000</lastBuildDate>
     <atom:link href="https://amadved.com/rss.xml" rel="self" type="application/rss+xml" />
     <managingEditor>aaronmadved@gmail.com (Amadv)</managingEditor>
     <webMaster>aaronmadved@gmail.com (Amadv)</webMaster>
@@ -14,7 +14,14 @@
       <link>https://amadved.com/blog/what-if-ai-doesn-t-grow/</link>
       <guid>https://amadved.com/blog/what-if-ai-doesn-t-grow/</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
-      <description><![CDATA[[ ../ ](/) # What if AI doesn't grow?]]></description>
+      <description><![CDATA[The problem with projections about the growth of AI is that they are just projections. By their nature, projections are right when their assumptions about reality are right. We don't linearly project the growth of toddlers and assume they will become 20 feet tall (and be very good in the NBA) because of our prior knowledge about what human growth dynamics are like. We don't have comparable knowledge about the growth dynamics of a new technology like LLMs. In hindsight we will see that some proje...]]></description>
+    </item>
+    <item>
+      <title><![CDATA[How to setup Intellj for Java + Spring Boot on NixOS]]></title>
+      <link>https://amadved.com/blog/how-to-setup-intellj-for-java-spring-boot-on-nixos/</link>
+      <guid>https://amadved.com/blog/how-to-setup-intellj-for-java-spring-boot-on-nixos/</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description><![CDATA[[ ../ ](/) # How to setup Intellj for Java + Spring Boot on NixOS]]></description>
     </item>
     <item>
       <title><![CDATA[Brat.sh: A Router for Unix Tools]]></title>
@@ -141,13 +148,6 @@
       <guid>https://amadved.com/blog/agent-design-ref/</guid>
       <pubDate>Mon, 18 Aug 2025 00:00:00 +0000</pubDate>
       <description><![CDATA[- [https://utkarshkanwat.com/writing/betting-against-agents/](https://utkarshkanwat.com/writing/betting-against-agents/) - [ttps://userjot.com/blog/best-practices-building-agentic-ai-systems](https://userjot.com/blog/best-practices-building-agentic-ai-systems) - [https://kirshatrov.com/posts/claude-code-internals](https://kirshatrov.com/posts/claude-code-internals) - [https://www.anthropic.com/engineering/multi-agent-research-system](https://www.anthropic.com/engineering/multi-agent-research-sys...]]></description>
-    </item>
-    <item>
-      <title><![CDATA[Runtime Over Syntax]]></title>
-      <link>https://amadved.com/blog/runtime-over-syntax/</link>
-      <guid>https://amadved.com/blog/runtime-over-syntax/</guid>
-      <pubDate>Sun, 27 Jul 2025 00:00:00 +0000</pubDate>
-      <description><![CDATA[We need runtimes that help humans and LLMs solve problems together. LLMs read code like water flows through paths. Give them clear code and they understand fast. Complex tricks slow them down. Simple wins. But reading code is just the beginning. The real partnership happens in the feedback loop: LLM writes, tools respond, human guides, LLM learns. Static checkers become shared eyes. Tests become shared memory. This collaboration works because both humans and LLMs can process tool messages well. ...]]></description>
     </item>
   </channel>
 </rss>
